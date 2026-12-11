@@ -185,7 +185,8 @@ fun Page(page: String, st: AppState, act: MainActivity, onBack: () -> Unit, onOp
         page == "appearancehub" -> AppearanceHubPage(onBack,onOpen)
         page == "appearance" -> AppearancePage(onBack)
         page == "volume" -> VolumePage(onBack)
-        page == "profile" -> ProfilePage(onBack)
+        page == "profile" -> ProfilePage(onBack, onOpen)
+        page == "callloop" -> CallLoopPage(onBack)
         page == "callicons" -> CallIconStudioPage(onBack)
         page == "calllayoutstudio" -> CallLayoutStudioPage(onBack)
         page == "calllayout" -> CallLayoutPage(onIcons={onOpen("callicons")},onStudio={onOpen("calllayoutstudio")},onBack=onBack)
@@ -842,7 +843,7 @@ private fun AppearancePage(onBack: () -> Unit) {
 
 
 @Composable
-private fun ProfilePage(onBack: () -> Unit) {
+private fun ProfilePage(onBack: () -> Unit, onOpen: (String) -> Unit) {
     val s by LdApp.settings.collectAsState()
     val ctx = LocalContext.current
     val p = LocalLd.current
@@ -897,6 +898,12 @@ private fun ProfilePage(onBack: () -> Unit) {
                     LdIcon(LdIcons.Sim, 18.dp, p.accent); LdText(n, 14f, FontWeight.SemiBold, modifier = Modifier.weight(1f), maxLines = 2)
                 }
             }
+        }
+        Spacer(Modifier.height(14.dp))
+        GlassCard {
+            LdText("TOOLS", 12f, FontWeight.Bold, p.muted, letter = 1.2f)
+            Spacer(Modifier.height(6.dp))
+            SRow("Call Loop", "Number par baar baar call - timer, auto-cut, mute, speaker, hold", LdIcons.Phone, last = true) { onOpen("callloop") }
         }
     }
 }
